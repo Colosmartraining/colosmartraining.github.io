@@ -95,6 +95,8 @@ img { display: block; max-width: 100%; }
   transition: background 0.3s ease, color 0.3s ease;
 }
 .nav-cta:hover { background: var(--bone); color: var(--ink); }
+.nav-cta-membre { background: var(--moss); border-color: var(--moss); color: var(--bone); }
+.nav-cta-membre:hover { background: var(--moss-2); border-color: var(--moss-2); color: var(--bone); }
 .nav-burger { display: flex; flex-direction: column; gap: 4px; padding: 6px; background: transparent; border: 0; color: inherit; }
 .nav-burger i { display: block; width: 22px; height: 1px; background: currentColor; }
 
@@ -353,7 +355,7 @@ img { display: block; max-width: 100%; }
 /* SECTION */
 section { position: relative; }
 .section { padding: 60px 20px; }
-@media (min-width: 880px) { .section { padding: 96px 48px; max-width: 1440px; margin-left: auto; margin-right: auto; } }
+@media (min-width: 880px) { .section { padding: 96px 48px; } }
 
 .section.on-light { background: var(--paper); color: var(--ink); }
 .section.on-dark { background: var(--ink); color: var(--bone); }
@@ -459,7 +461,7 @@ section { position: relative; }
   background: var(--moss);
   align-self: center;
 }
-@media (min-width: 880px) { .values-band { margin: 0 -32px -140px; padding: 36px 0 16px; } }
+@media (min-width: 880px) { .values-band { margin: 0 -48px -96px; padding: 36px 0 16px; } }
 
 /* SYSTÈME */
 .systeme {
@@ -481,20 +483,43 @@ section { position: relative; }
 .systeme .section-title .it { color: var(--fog); opacity: 1; }
 
 .sys-grid { display: grid; grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
-.sys-book {
+.sys-carousel {
   position: relative;
-  aspect-ratio: 3/4;
+  aspect-ratio: 4/5;
   overflow: hidden;
+  border-radius: 4px;
   background: var(--ink);
-  border: 1px solid var(--line);
 }
-.sys-book .cover {
-  position: absolute; inset: 24px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  padding: 28px;
-  background: linear-gradient(160deg, #1f2d22 0%, #0c100c 100%);
-  border: 1px solid rgba(247,242,229,0.16);
+.carousel-track { position: relative; width: 100%; height: 100%; }
+.carousel-slide {
+  position: absolute; inset: 0;
+  opacity: 0; transition: opacity 0.5s ease;
+  pointer-events: none;
 }
+.carousel-slide.active { opacity: 1; pointer-events: auto; }
+.carousel-slide img { width: 100%; height: 100%; object-fit: contain; display: block; background: var(--ink); }
+.carousel-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(14,15,12,0.6); border: 1px solid rgba(247,242,229,0.2);
+  color: var(--bone); width: 44px; height: 44px; border-radius: 50%;
+  font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+  backdrop-filter: blur(8px); z-index: 2;
+}
+.carousel-btn:hover { background: rgba(59,92,66,0.7); border-color: var(--moss); }
+.carousel-prev { left: 14px; }
+.carousel-next { right: 14px; }
+.carousel-dots {
+  position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; z-index: 2;
+}
+.carousel-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(247,242,229,0.35); transition: background 0.3s;
+  cursor: pointer;
+}
+.carousel-dot.active { background: var(--bone); }
+/* keep existing layout key below */
 .sys-book .cover-top {
   font-family: var(--mono); font-size: 10px;
   letter-spacing: 0.22em; text-transform: uppercase;
@@ -641,24 +666,32 @@ section { position: relative; }
 .running .section-title { color: var(--ink); }
 .running .section-title .it { color: var(--moss); opacity: 1; }
 
-.run-hero { display: grid; grid-template-columns: 1fr; gap: 28px; margin-bottom: 64px; }
-.run-info { display: flex; flex-direction: column; gap: 18px; }
-.run-info p { margin: 0; font-size: 16px; line-height: 1.65; color: #2c2a23; max-width: 44ch; }
+.run-hero { display: grid; grid-template-columns: 1fr; gap: 40px; margin-bottom: 64px; }
+.run-info { display: flex; flex-direction: column; gap: 24px; }
+.run-info p {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.65;
+  color: #2c2a23;
+  max-width: 42ch;
+  letter-spacing: 0.005em;
+}
+.run-info p strong { color: var(--ink); font-weight: 700; }
 .run-info .specs {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
-  margin-top: 12px;
+  margin-top: 8px;
   border-top: 1px solid var(--line-dark);
-  padding-top: 20px;
+  padding-top: 24px;
 }
 .run-info .specs .s {
   font-family: var(--mono); font-size: 10px;
-  letter-spacing: 0.2em; text-transform: uppercase;
+  letter-spacing: 0.22em; text-transform: uppercase;
   color: #5a584d;
 }
 .run-info .specs .s strong {
-  display: block; margin-top: 6px;
+  display: block; margin-top: 8px;
   font-family: var(--display); font-weight: 900;
-  font-size: 28px; color: var(--ink); letter-spacing: 0.01em;
+  font-size: clamp(28px, 3vw, 38px); color: var(--ink); letter-spacing: 0.01em;
 }
 .run-photo { position: relative; aspect-ratio: 4/5; overflow: hidden; }
 .run-photo .ph { width: 100%; height: 100%; }
@@ -939,7 +972,7 @@ section { position: relative; }
 
 /* FOOTER */
 .footer { background: var(--ink); color: var(--bone); border-top: 1px solid var(--line); padding: 48px 20px 24px; }
-@media (min-width: 880px) { .footer { padding: 64px 48px 32px; max-width: 1440px; margin-left: auto; margin-right: auto; border-left: 0; border-right: 0; } }
+@media (min-width: 880px) { .footer { padding: 64px 48px 32px; } }
 
 .footer-big {
   margin: 0 0 48px;
@@ -986,6 +1019,304 @@ section { position: relative; }
 }
 
 @media (max-width: 600px) { .scroll-cue { display: none; } }
+
+/* =====================================================
+   RESPONSIVE — MOBILE FIRST CORRECTIONS COMPLÈTES
+   ===================================================== */
+
+/* --- NAV MOBILE : menu hamburger fonctionnel --- */
+.nav-mobile-menu {
+  display: none;
+  position: fixed; inset: 0; z-index: 79;
+  background: rgba(14,15,12,0.97);
+  backdrop-filter: blur(20px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 80px 32px 40px;
+}
+.nav-mobile-menu.open { display: flex; }
+.nav-mobile-menu a {
+  font-family: var(--display); font-weight: 800;
+  font-size: clamp(32px, 8vw, 52px);
+  text-transform: uppercase; letter-spacing: 0.02em;
+  color: var(--bone); opacity: 0.85;
+  transition: opacity 0.2s, color 0.2s;
+}
+.nav-mobile-menu a:hover { opacity: 1; color: var(--moss-2); }
+.nav-mobile-menu .nav-mobile-ctas {
+  display: flex; flex-direction: column; gap: 12px;
+  width: 100%; max-width: 320px; margin-top: 16px;
+}
+.nav-mobile-menu .nav-mobile-ctas a {
+  font-size: 13px; letter-spacing: 0.18em;
+  text-align: center; padding: 16px 24px;
+  border: 1px solid rgba(247,242,229,0.3); border-radius: 999px;
+  font-family: var(--mono); font-weight: 400; text-transform: uppercase;
+  color: var(--bone);
+}
+.nav-mobile-menu .nav-mobile-ctas a.membre {
+  background: var(--moss); border-color: var(--moss);
+}
+.nav-burger-close {
+  position: absolute; top: 20px; right: 20px;
+  background: transparent; border: 0;
+  color: var(--bone); font-size: 28px;
+  cursor: pointer; padding: 8px; line-height: 1;
+}
+
+/* --- NAV : masquer "Espace membre" sur mobile (trop long) --- */
+@media (max-width: 879px) {
+  .nav-cta { display: none; }
+  .nav-cta-membre { display: none; }
+}
+
+/* --- SECTION padding mobile --- */
+@media (max-width: 600px) {
+  .section { padding: 48px 18px; }
+  .section-head { margin-bottom: 28px; }
+  .manifeste { padding-top: 56px; }
+
+  /* HERO */
+  .hero { padding: 100px 18px 28px; }
+  .hero-title { font-size: clamp(36px, 10vw, 62px); }
+  .hero-foot { gap: 18px; }
+  .hero-foot-ctas { gap: 8px; }
+  .hero-foot-ctas .btn { padding: 14px 18px; font-size: 10px; }
+
+  /* TICKER */
+  .ticker-track { gap: 28px; }
+  .ticker span { font-size: 14px; }
+
+  /* MANIFESTE */
+  .manifeste .pull { font-size: 18px; margin-bottom: 32px; }
+  .mani-grid { gap: 24px; }
+  .mani-portrait { aspect-ratio: 4/5; }
+  .mani-body { gap: 20px; }
+  .mani-chunk h4 { font-size: 18px; }
+  .mani-chunk p { font-size: 14px; max-width: 100%; }
+  .values-band { margin: 0 -18px -48px; }
+
+  /* SYSTÈME */
+  .sys-grid { gap: 24px; }
+  .sys-carousel { aspect-ratio: 1/1; }
+  .sys-body p.lead { font-size: 15px; }
+  .method-3a .big-a { font-size: 40px; }
+  .method-3a .row h5 { font-size: 18px; }
+  .sys-cta-row { gap: 10px; }
+  .sys-cta-row .btn { width: 100%; justify-content: center; }
+
+  /* AVIS */
+  .avis-title { font-size: 32px; }
+  .avis-card { width: 260px; }
+
+  /* PRODUITS */
+  .product .media { aspect-ratio: 16/9; }
+  .product h4 { font-size: 18px; }
+  .product .body { padding: 16px; }
+
+  /* RUNNING */
+  .run-hero { gap: 28px; margin-bottom: 40px; }
+  .run-info p { font-size: 16px; }
+  .run-info .specs { grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .run-info .specs .s strong { font-size: 22px; }
+  .run-photo { aspect-ratio: 3/4; }
+  .run-tee .body { padding: 22px 18px; gap: 16px; }
+  .run-tee .body h3 { font-size: 26px; }
+  .tee-desc p { font-size: 13px; }
+  .run-info .btn { width: 100%; justify-content: center; }
+
+  /* PODCAST */
+  .pod-cover { aspect-ratio: 4/3; }
+  .pod-body { padding: 20px 18px 24px; }
+  .pod-body h3 { font-size: 22px; }
+  .pod-body p { font-size: 14px; }
+  .pod-cta-row .btn { flex: 1; justify-content: center; padding: 14px 12px; font-size: 10px; }
+
+  /* NEWSLETTER */
+  .news { padding: 60px 18px; }
+  .news h2 { font-size: clamp(28px, 8vw, 44px); }
+  .news .lead { font-size: 16px; }
+
+  /* FOOTER */
+  .footer { padding: 40px 18px 20px; }
+  .footer-big { font-size: clamp(36px, 11vw, 60px); margin-bottom: 32px; }
+}
+
+/* --- TABLETTE (600–879px) --- */
+@media (min-width: 600px) and (max-width: 879px) {
+  .section { padding: 64px 32px; }
+  .hero { padding: 110px 32px 36px; }
+  .hero-title { font-size: clamp(44px, 8vw, 72px); }
+
+  .mani-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .mani-body { grid-template-columns: repeat(3,1fr); gap: 20px; }
+
+  .sys-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .sys-carousel { aspect-ratio: 1/1; }
+
+  .produits-grid { grid-template-columns: repeat(2,1fr); }
+  .product { grid-template-columns: 1fr; }
+  .product .media { aspect-ratio: 16/9; }
+
+  .run-hero { grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  .run-tee { grid-template-columns: 1fr 1fr; }
+
+  .pod-card { grid-template-columns: 1fr 1fr; }
+  .pod-cover { aspect-ratio: auto; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-big { font-size: clamp(44px, 8vw, 80px); }
+
+  .avis-card { width: 280px; }
+}
+
+/* --- Boutons touch : min 44px hauteur --- */
+@media (max-width: 879px) {
+  .btn { min-height: 48px; padding: 14px 20px; }
+  .nav-cta { min-height: 40px; }
+  .carousel-btn, .run-btn, .tee-btn { width: 48px; height: 48px; font-size: 20px; }
+  .run-tee .sizes button { width: 48px; height: 48px; }
+  .news-fields input { padding: 18px 20px; }
+  .news-submit { padding: 20px 24px; min-height: 56px; }
+}
+
+/* --- Images : jamais de débordement --- */
+img { max-width: 100%; height: auto; }
+.run-carousel-wrap, .tee-carousel-wrap, .sys-carousel { max-width: 100%; }
+
+/* --- Textes : jamais de dépassement horizontal --- */
+* { word-break: break-word; }
+.hero-title, .section-title, .footer-big, .avis-title {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* --- Conteneur max-width pour grands écrans --- */
+@media (min-width: 1400px) {
+  .section { padding-left: calc((100vw - 1320px) / 2); padding-right: calc((100vw - 1320px) / 2); }
+  .hero { padding-left: calc((100vw - 1320px) / 2); padding-right: calc((100vw - 1320px) / 2); }
+  .footer { padding-left: calc((100vw - 1320px) / 2); padding-right: calc((100vw - 1320px) / 2); }
+  .ticker, .values-band { overflow: hidden; }
+}
+/* ---- CARROUSEL TEE ---- */
+.tee-carousel-wrap { position: relative; overflow: hidden; }
+.tee-carousel-track { width: 100%; height: 100%; position: relative; }
+.tee-slide {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.tee-slide.active { opacity: 1; }
+.tee-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(14,15,12,0.55); border: 1px solid rgba(247,242,229,0.25);
+  color: var(--bone); width: 40px; height: 40px; border-radius: 50%;
+  font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s; backdrop-filter: blur(6px); z-index: 4;
+}
+.tee-btn:hover { background: rgba(59,92,66,0.75); border-color: var(--moss); }
+.tee-prev { left: 14px; }
+.tee-next { right: 14px; }
+.tee-dots {
+  position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; z-index: 4;
+}
+.tee-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(247,242,229,0.35); transition: background 0.3s; cursor: pointer;
+}
+.tee-dot.active { background: var(--bone); }
+/* Description tee */
+.tee-desc { display: flex; flex-direction: column; gap: 10px; }
+.tee-desc p { margin: 0; font-size: 13px; line-height: 1.65; color: var(--fog); }
+.tee-desc p strong { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bone); }
+.tee-quote { border-left: 2px solid var(--moss); padding-left: 14px; color: var(--bone) !important; font-size: 14px !important; }
+
+/* ---- CARROUSEL RUNNING ---- */
+.run-carousel-wrap { position: relative; overflow: hidden; }
+.run-carousel-track { width: 100%; height: 100%; position: relative; }
+.run-slide {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.run-slide.active { opacity: 1; }
+.run-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(14,15,12,0.55); border: 1px solid rgba(247,242,229,0.2);
+  color: var(--bone); width: 40px; height: 40px; border-radius: 50%;
+  font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s; backdrop-filter: blur(6px); z-index: 4;
+}
+.run-btn:hover { background: rgba(59,92,66,0.75); border-color: var(--moss); }
+.run-prev { left: 14px; }
+.run-next { right: 14px; }
+.run-counter {
+  position: absolute; bottom: 14px; right: 16px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em;
+  color: rgba(247,242,229,0.65); z-index: 4;
+}
+
+/* ---- AVIS LECTEURS ---- */
+.section-avis {
+  background: var(--forest);
+  padding: 64px 0 72px;
+  overflow: hidden;
+}
+.avis-head {
+  padding: 0 clamp(24px, 6vw, 80px);
+  margin-bottom: 40px;
+  display: flex; align-items: baseline; gap: 28px; flex-wrap: wrap;
+}
+.avis-eyebrow {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--moss-2);
+}
+.avis-title {
+  font-family: var(--display); font-weight: 800;
+  font-size: clamp(32px, 5vw, 52px); line-height: 0.95;
+  text-transform: uppercase; letter-spacing: 0.01em;
+  color: var(--bone); margin: 0;
+}
+.avis-track-wrap {
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; cursor: grab;
+  padding: 0 clamp(24px, 6vw, 80px) 16px;
+}
+.avis-track-wrap::-webkit-scrollbar { height: 3px; }
+.avis-track-wrap::-webkit-scrollbar-track { background: transparent; }
+.avis-track-wrap::-webkit-scrollbar-thumb { background: var(--moss); border-radius: 2px; }
+.avis-track {
+  display: flex; gap: 16px; width: max-content;
+}
+.avis-card {
+  scroll-snap-align: start; flex-shrink: 0;
+  width: 300px;
+  background: rgba(247,242,229,0.04);
+  border: 1px solid rgba(247,242,229,0.1);
+  border-radius: 4px;
+  padding: 24px 22px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.avis-card:hover {
+  background: rgba(247,242,229,0.07);
+  border-color: rgba(247,242,229,0.2);
+}
+.avis-stars { color: var(--moss-2); font-size: 14px; letter-spacing: 2px; }
+.avis-name {
+  margin: 0; font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--bone);
+}
+.avis-text {
+  margin: 0; font-size: 14px; line-height: 1.6;
+  color: var(--fog); font-style: italic;
+}
 </style>
 </head>
 <body style="background-color: rgb(0, 0, 0)">
@@ -1000,8 +1331,23 @@ section { position: relative; }
     <a href="#podcast">Podcast</a>
   </div>
   <a href="#systeme" class="nav-cta">Découvrir le système →</a>
-  <button class="nav-burger" aria-label="Menu" type="button"><i></i><i></i><i></i></button>
+  <a href="http://localhost:3000" target="_blank" rel="noopener" class="nav-cta nav-cta-membre">Espace membre →</a>
+  <button class="nav-burger" id="navBurger" aria-label="Ouvrir le menu" type="button"><i></i><i></i><i></i></button>
 </nav>
+
+<!-- MENU MOBILE -->
+<div class="nav-mobile-menu" id="navMobile">
+  <button class="nav-burger-close" id="navClose" aria-label="Fermer">✕</button>
+  <a href="#manifeste" class="nav-mobile-link">Manifeste</a>
+  <a href="#systeme" class="nav-mobile-link">Système</a>
+  <a href="#produits" class="nav-mobile-link">Produits</a>
+  <a href="#running" class="nav-mobile-link">Running</a>
+  <a href="#podcast" class="nav-mobile-link">Podcast</a>
+  <div class="nav-mobile-ctas">
+    <a href="#systeme" class="nav-mobile-link">Découvrir le système →</a>
+    <a href="http://localhost:3000" target="_blank" rel="noopener" class="nav-mobile-link membre">Espace membre →</a>
+  </div>
+</div>
 
 <!-- 01 · HERO -->
 <header class="hero" id="top">
@@ -1069,11 +1415,7 @@ section { position: relative; }
 
   <div class="mani-grid">
     <div class="reveal mani-portrait">
-      <div class="ph warm">
-        <span class="ph-corner">PORTRAIT 014 · NORVÈGE</span>
-        <span class="ph-label">REMPLACER · portrait Léo / lac de fjord / lumière froide</span>
-      </div>
-      <span class="tag">LÉO COLOGNESI · FONDATEUR</span>
+      <img src="leo.jpg" alt="Léo Colognesi · Fondateur" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" />
     </div>
 
     <div class="reveal reveal-1 mani-body">
@@ -1115,24 +1457,20 @@ section { position: relative; }
   </div>
 
   <div class="sys-grid">
-    <div class="reveal sys-book">
-      <div class="ph ridge">
-        <span class="ph-corner">EBOOK · COVER ART</span>
-        <span class="ph-label">REMPLACER · couverture nature / mouvement</span>
+    <div class="reveal sys-carousel">
+      <div class="carousel-track">
+        <div class="carousel-slide active">
+          <img src="leo1.JPG" alt="Le Système Essentialiste" />
+        </div>
+        <div class="carousel-slide">
+          <img src="leo2.JPG" alt="Le Système Essentialiste — Méthode 3A" />
+        </div>
       </div>
-      <div class="cover">
-        <div class="cover-top">
-          <span>COLOSMARTRAINING™</span>
-          <span>EDITION 01</span>
-        </div>
-        <div class="cover-mid">
-          <h3>Le système<br/>essentialiste.</h3>
-          <p>Progresser avec l'essentiel,<br/>peu importe le contexte.</p>
-        </div>
-        <div class="cover-bot">
-          <span>132 pages · PDF · FR</span>
-          <span class="price">49€</span>
-        </div>
+      <button class="carousel-btn carousel-prev" aria-label="Image précédente">&#8592;</button>
+      <button class="carousel-btn carousel-next" aria-label="Image suivante">&#8594;</button>
+      <div class="carousel-dots">
+        <span class="carousel-dot active"></span>
+        <span class="carousel-dot"></span>
       </div>
     </div>
 
@@ -1172,9 +1510,64 @@ section { position: relative; }
       </div>
 
       <div class="sys-cta-row">
-        <a href="https://colosmartraining.com" target="_blank" rel="noopener" class="btn btn-light">Télécharger maintenant — 49€ <span class="arrow">→</span></a>
+        <a href="https://colosmartraining.com/shop/d9d4e052-1500-4a82-901c-66f04a45746b" target="_blank" rel="noopener" class="btn btn-light">Télécharger maintenant — 49€ <span class="arrow">→</span></a>
         <span class="meta">Paiement sécurisé · Téléchargement immédiat</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS LECTEURS -->
+<section class="section-avis">
+  <div class="avis-head">
+    <span class="avis-eyebrow">7 avis vérifiés · ★★★★★</span>
+    <h3 class="avis-title">Ils ont adhéré.</h3>
+  </div>
+  <div class="avis-track-wrap">
+    <div class="avis-track">
+
+      <div class="avis-card">
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-name">Sam</p>
+        <p class="avis-text">« Juste merci ! J'ai pris un plaisir fou à lire ça. Un retour aux bases m'a fait le plus grand bien pour recentrer ma vision. Félicitations pour la qualité ! »</p>
+      </div>
+
+      <div class="avis-card">
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-name">Dje</p>
+        <p class="avis-text">« Bien fait, bien résumé et pragmatique. Ça donne vraiment une bonne colonne vertébrale pour faire une programmation au quotidien. Même en étant juste nomade du quotidien, ça fait une bonne base. »</p>
+      </div>
+
+      <div class="avis-card">
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-name">Eloise</p>
+        <p class="avis-text">« Un ebook super complet dont je me sers pendant mon voyage en backpack. Le système est clair et aide à acquérir les bonnes méthodologies pour progresser sur ses objectifs en voyage. »</p>
+      </div>
+
+      <div class="avis-card">
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-name">Christophe</p>
+        <p class="avis-text">« L'ebook m'a apporté des précisions de façon très simple. Pas besoin d'aller plus loin pour se structurer un programme qui dure dans le temps — c'est un des points les plus importants. »</p>
+      </div>
+
+      <div class="avis-card">
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-name">Enzo</p>
+        <p class="avis-text">« Très bien ficelé. Ce ne sont pas des exercices bêtes, ce sont des clés pour s'inscrire dans un processus de durée. Le guide permet de ne pas enrayer la créativité, tout en donnant une base solide. »</p>
+      </div>
+
+      <div class="avis-card">
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-name">Didier</p>
+        <p class="avis-text">« Super ce book. Bravo ! On va à l'essentiel. On comprend bien qu'il faut se bouger malgré les contraintes des voyages et de l'alimentation. »</p>
+      </div>
+
+      <div class="avis-card">
+        <div class="avis-stars">★★★★★</div>
+        <p class="avis-name">Ilan</p>
+        <p class="avis-text">« Tu t'es chauffé pour la présentation ! Pour un truc gratuit il y a beaucoup d'infos, c'est bien. »</p>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1192,13 +1585,10 @@ section { position: relative; }
   <div class="produits-grid">
     <article class="reveal product">
       <div class="media">
-        <div class="ph stone">
-          <span class="ph-corner">PR · 001</span>
-          <span class="ph-label">REMPLACER · respiration / souffle / Spartan</span>
-        </div>
+        <img src="leo3.JPG" alt="Programme respiratoire" style="width:100%;height:100%;object-fit:cover;display:block;" />
       </div>
       <div class="body">
-        <div class="cat"><span>RESPIRATION · 4 semaines</span><span class="price free">0€</span></div>
+        <div class="cat"><span>RESPIRATION · 4 semaines</span><span class="price free">OFFERT</span></div>
         <h4>Programme<br/>d'entraînement<br/>respiratoire</h4>
         <p>Un protocole simple pour reprendre la main sur ton souffle — calme, endurance, performance. Quatre semaines, dix minutes par jour.</p>
         <div class="foot">
@@ -1210,13 +1600,10 @@ section { position: relative; }
 
     <article class="reveal reveal-1 product">
       <div class="media">
-        <div class="ph warm">
-          <span class="ph-corner">PR · 002</span>
-          <span class="ph-label">REMPLACER · vidéo / présentation programme</span>
-        </div>
+        <img src="leo4.jpg" alt="Vidéo présentation" style="width:100%;height:100%;object-fit:cover;display:block;" />
       </div>
       <div class="body">
-        <div class="cat"><span>VIDÉO · 18 min</span><span class="price free">0€</span></div>
+        <div class="cat"><span>VIDÉO · 18 min</span><span class="price free">OFFERT</span></div>
         <h4>Vidéo de<br/>présentation du<br/>programme.</h4>
         <p>Je te montre comment le système marche, ce qu'il y a dedans, comment l'installer dans ta semaine — même si tu n'as ni temps ni matériel.</p>
         <div class="foot">
@@ -1228,13 +1615,10 @@ section { position: relative; }
 
     <article class="reveal reveal-2 product">
       <div class="media">
-        <div class="ph fog">
-          <span class="ph-corner">PR · 003</span>
-          <span class="ph-label">REMPLACER · lac / fjord / appel</span>
-        </div>
+        <img src="leo5.jpg" alt="Consultation téléphonique" style="width:100%;height:100%;object-fit:cover;display:block;" />
       </div>
       <div class="body">
-        <div class="cat"><span>CONSULTATION · 30 min</span><span class="price free">0€</span></div>
+        <div class="cat"><span>CONSULTATION · 30 min</span><span class="price free">OFFERT</span></div>
         <h4>Consultation<br/>téléphonique<br/>1:1.</h4>
         <p>Un appel de trente minutes pour faire le point. Tes objectifs, tes blocages, ce que je peux t'apporter — ou pas. Honnête, sans engagement.</p>
         <div class="foot">
@@ -1246,10 +1630,7 @@ section { position: relative; }
 
     <article class="reveal reveal-3 product">
       <div class="media">
-        <div class="ph warm">
-          <span class="ph-corner">PR · 004</span>
-          <span class="ph-label">REMPLACER · assiette / nutrition / nomade</span>
-        </div>
+        <img src="leo6.jpg" alt="Guide nutrition" style="width:100%;height:100%;object-fit:cover;display:block;" />
       </div>
       <div class="body">
         <div class="cat"><span>NUTRITION · EBOOK</span><span class="price">8€</span></div>
@@ -1281,26 +1662,44 @@ section { position: relative; }
         <div class="s">Esprit<strong>Aventure</strong></div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
-        <a href="#" data-cta="club" class="btn btn-dark">Rejoindre le mouvement <span class="arrow">→</span></a>
+        <a href="https://ig.me/m/colo_smartraining" target="_blank" rel="noopener" class="btn btn-dark">Rejoindre le mouvement <span class="arrow">→</span></a>
         <a href="https://www.instagram.com/colo_smarttraining" target="_blank" rel="noopener" class="btn" style="color:var(--ink);border-color:rgba(14,15,12,0.45)">@colo_smarttraining</a>
       </div>
     </div>
-    <div class="reveal reveal-1 run-photo">
-      <div class="ph ridge">
-        <span class="ph-corner">RUN · 023</span>
-        <span class="ph-label">REMPLACER · trail Vichy / forêt / vapeur</span>
+    <div class="reveal reveal-1 run-photo run-carousel-wrap">
+      <div class="run-carousel-track">
+        <img class="run-slide active" src="leo14.jpg" alt="Trail 14" />
+        <img class="run-slide" src="leo7.jpg"  alt="Trail 07" />
+        <img class="run-slide" src="leo8.jpg"  alt="Trail 08" />
+        <img class="run-slide" src="leo9.jpg"  alt="Trail 09" />
+        <img class="run-slide" src="leo10.jpg" alt="Trail 10" />
+        <img class="run-slide" src="leo11.jpg" alt="Trail 11" />
+        <img class="run-slide" src="leo12.jpg" alt="Trail 12" />
+        <img class="run-slide" src="leo13.jpg" alt="Trail 13" />
+        <img class="run-slide" src="leo15.jpg" alt="Trail 15" />
+        <img class="run-slide" src="leo16.jpg" alt="Trail 16" />
+        <img class="run-slide" src="leo17.jpg" alt="Trail 17" />
+        <img class="run-slide" src="leo18.jpg" alt="Trail 18" />
       </div>
+      <button class="run-btn run-prev" aria-label="Précédent">&#8592;</button>
+      <button class="run-btn run-next" aria-label="Suivant">&#8594;</button>
       <div class="stamp">COLOSMART<br/>RUNNING<small>VICHY · FR</small></div>
+      <div class="run-counter"><span class="run-cur">1</span> / 12</div>
     </div>
   </div>
 
   <div class="reveal run-tee">
-    <div class="photo">
-      <div class="ph tee">
-        <span class="ph-corner">PRODUIT · TEE 01</span>
-        <span class="ph-label">REMPLACER · tee noir / vue de face</span>
+    <div class="photo tee-carousel-wrap">
+      <div class="tee-carousel-track">
+        <img class="tee-slide active" src="leo19.jpeg" alt="Colosmartrunning Tee First Edition — vue 1" />
+        <img class="tee-slide" src="leo20.jpeg" alt="Colosmartrunning Tee First Edition — vue 2" />
       </div>
-      <div class="mark">COLOSMART<br/>RUNNING<em>First Edition</em></div>
+      <button class="tee-btn tee-prev" aria-label="Précédent">&#8592;</button>
+      <button class="tee-btn tee-next" aria-label="Suivant">&#8594;</button>
+      <div class="tee-dots">
+        <span class="tee-dot active"></span>
+        <span class="tee-dot"></span>
+      </div>
     </div>
     <div class="body">
       <div class="top">
@@ -1308,7 +1707,15 @@ section { position: relative; }
         <span class="price">25,99€</span>
       </div>
       <h3>First Edition.<br/><span class="it">Premier chapitre.</span></h3>
-      <p>100% coton longue fibre. Noir profond. Logo discret. Plus qu'un tee-shirt — la première pièce du mouvement. Pensée pour les sentiers, portée partout.</p>
+
+      <div class="tee-desc">
+        <p><strong>COLOSMARTRUNNING — FIRST EDITION</strong></p>
+        <p>More than a t-shirt, this piece represents the beginning of the Colosmartrunning movement. Inspired by trail running, nature and the search for clarity through movement, this first edition was created for those who run beyond performance alone.</p>
+        <p>Made from 100% cotton for a comfortable and durable fit, it is designed to follow you everywhere — from mountain trails to everyday life.</p>
+        <p>Colosmartrunning stands for exploration, endurance, discipline and connection. A community built around movement, self-improvement and the freedom found outdoors.</p>
+        <p class="tee-quote"><em>"You arrive here confused, but leave with a clear mind."</em></p>
+        <p>Thank you for being part of the first chapter.<br/>Welcome to Colosmartrunning.</p>
+      </div>
 
       <div class="sizes" aria-label="Tailles">
         <button type="button">S</button>
@@ -1335,15 +1742,11 @@ section { position: relative; }
 
   <div class="reveal pod-card">
     <div class="pod-cover">
-      <div class="ph warm">
-        <span class="ph-corner">SPOTIFY · OFFICIAL</span>
-        <span class="ph-label">REMPLACER · cover Transcendance / Léo + Flavien</span>
-      </div>
+      <img src="leo21.JPG" alt="Transcendance Podcast" style="width:100%;height:100%;object-fit:cover;display:block;" />
       <div class="label">TRANSCENDANCE</div>
-      <div class="mark">TRANS<br/>CENDANCE<em>débloquer ton plein potentiel</em></div>
-      <button class="play" aria-label="Lire un extrait" type="button" onclick="window.open('https://open.spotify.com', '_blank')">
+      <a href="https://open.spotify.com/show/69S72PfvxRPOzfPEsLig5j?si=Yn5yCwAcRoi_Ytb8x5VrDw&utm_medium=share&utm_source=linktree&nd=1&dlsi=698f40ae237947c4" target="_blank" rel="noopener" class="play" aria-label="Écouter sur Spotify" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5 L19 12 L7 19 Z"/></svg>
-      </button>
+      </a>
     </div>
     <div class="pod-body">
       <div class="top">
@@ -1362,8 +1765,8 @@ section { position: relative; }
       </div>
 
       <div class="pod-cta-row">
-        <a href="https://open.spotify.com" target="_blank" rel="noopener" class="btn btn-primary">Écouter sur Spotify <span class="arrow">↗</span></a>
-        <a href="https://open.spotify.com" target="_blank" rel="noopener" class="btn">Tous les épisodes <span class="arrow">→</span></a>
+        <a href="https://open.spotify.com/show/69S72PfvxRPOzfPEsLig5j?si=Yn5yCwAcRoi_Ytb8x5VrDw&utm_medium=share&utm_source=linktree&nd=1&dlsi=698f40ae237947c4" target="_blank" rel="noopener" class="btn btn-primary">Écouter sur Spotify <span class="arrow">↗</span></a>
+        <a href="https://podcasts.apple.com/fr/podcast/transcendance-podcast/id1762042974" target="_blank" rel="noopener" class="btn">Apple Podcasts <span class="arrow">↗</span></a>
       </div>
     </div>
   </div>
@@ -1419,7 +1822,7 @@ section { position: relative; }
       <h5>Suivre</h5>
       <a href="https://www.instagram.com/colo_smarttraining" target="_blank" rel="noopener">Instagram ↗</a>
       <a href="https://www.tiktok.com/@colosmartraining" target="_blank" rel="noopener">TikTok ↗</a>
-      <a href="https://open.spotify.com" target="_blank" rel="noopener">Spotify · Transcendance ↗</a>
+      <a href="https://open.spotify.com/show/69S72PfvxRPOzfPEsLig5j?si=Yn5yCwAcRoi_Ytb8x5VrDw&utm_medium=share&utm_source=linktree&nd=1&dlsi=698f40ae237947c4" target="_blank" rel="noopener">Spotify · Transcendance ↗</a>
     </div>
   </div>
 
@@ -1488,22 +1891,125 @@ function submitNews() {
   }, 4000);
 }
 
-/* Club CTA feedback */
-document.querySelectorAll('[data-cta="club"]').forEach(function(a){
-  a.addEventListener('click', function(e){
-    e.preventDefault();
-    var orig = a.innerHTML;
-    a.innerHTML = '<span style="display:inline-flex;align-items:center;gap:10px">Bienvenue dans le mouvement ✓</span>';
-    setTimeout(function(){ a.innerHTML = orig; }, 2200);
-  });
-});
 
 /* Mobile burger — scroll to manifeste */
-document.querySelectorAll('.nav-burger').forEach(function(b){
-  b.addEventListener('click', function(){
-    document.getElementById('manifeste').scrollIntoView({ behavior: 'smooth' });
+// Menu mobile hamburger
+(function(){
+  var burger = document.getElementById('navBurger');
+  var menu   = document.getElementById('navMobile');
+  var close  = document.getElementById('navClose');
+
+  function openMenu()  { menu.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeMenu() { menu.classList.remove('open'); document.body.style.overflow = ''; }
+
+  if (burger) burger.addEventListener('click', openMenu);
+  if (close)  close.addEventListener('click', closeMenu);
+
+  // Ferme au clic sur un lien
+  document.querySelectorAll('.nav-mobile-link').forEach(function(a){
+    a.addEventListener('click', closeMenu);
   });
-});
+
+  // Ferme sur Escape
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
+})();
+
+// Carrousel Tee
+(function(){
+  var slides = document.querySelectorAll('.tee-slide');
+  var dots   = document.querySelectorAll('.tee-dot');
+  var cur    = 0;
+
+  function goTo(n) {
+    slides[cur].classList.remove('active');
+    dots[cur].classList.remove('active');
+    cur = (n + slides.length) % slides.length;
+    slides[cur].classList.add('active');
+    dots[cur].classList.add('active');
+  }
+
+  var prev = document.querySelector('.tee-prev');
+  var next = document.querySelector('.tee-next');
+  if (prev) prev.addEventListener('click', function(){ goTo(cur - 1); });
+  if (next) next.addEventListener('click', function(){ goTo(cur + 1); });
+  dots.forEach(function(d, i){ d.addEventListener('click', function(){ goTo(i); }); });
+
+  var wrap = document.querySelector('.tee-carousel-wrap');
+  if (wrap) {
+    var sx = 0;
+    wrap.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, { passive:true });
+    wrap.addEventListener('touchend',   function(e){ var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) goTo(dx < 0 ? cur+1 : cur-1); }, { passive:true });
+  }
+})();
+
+// Carrousel Running
+(function(){
+  var slides  = document.querySelectorAll('.run-slide');
+  var counter = document.querySelector('.run-cur');
+  var total   = slides.length;
+  var cur     = 0;
+
+  function goTo(n) {
+    slides[cur].classList.remove('active');
+    cur = (n + total) % total;
+    slides[cur].classList.add('active');
+    if (counter) counter.textContent = cur + 1;
+  }
+
+  var prev = document.querySelector('.run-prev');
+  var next = document.querySelector('.run-next');
+  if (prev) prev.addEventListener('click', function(){ goTo(cur - 1); });
+  if (next) next.addEventListener('click', function(){ goTo(cur + 1); });
+
+  // Auto-avance toutes les 4s
+  setInterval(function(){ goTo(cur + 1); }, 4000);
+
+  // Swipe tactile
+  var startX = 0;
+  var wrap = document.querySelector('.run-carousel-wrap');
+  if (wrap) {
+    wrap.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, { passive:true });
+    wrap.addEventListener('touchend',   function(e){
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) goTo(dx < 0 ? cur + 1 : cur - 1);
+    }, { passive:true });
+  }
+})();
+
+// Carrousel ebook
+(function(){
+  var slides = document.querySelectorAll('.carousel-slide');
+  var dots   = document.querySelectorAll('.carousel-dot');
+  var current = 0;
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  var prev = document.querySelector('.carousel-prev');
+  var next = document.querySelector('.carousel-next');
+  if (prev) prev.addEventListener('click', function(){ goTo(current - 1); });
+  if (next) next.addEventListener('click', function(){ goTo(current + 1); });
+
+  dots.forEach(function(dot, i){
+    dot.addEventListener('click', function(){ goTo(i); });
+  });
+
+  // Swipe tactile
+  var startX = 0;
+  var el = document.querySelector('.sys-carousel');
+  if (el) {
+    el.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', function(e){
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) goTo(dx < 0 ? current + 1 : current - 1);
+    }, { passive: true });
+  }
+})();
 </script>
 
 </body>

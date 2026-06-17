@@ -1012,6 +1012,17 @@ section { position: relative; }
   letter-spacing: 0.2em; text-transform: uppercase;
   color: var(--fog);
 }
+.footer-credit {
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--bone);
+  opacity: 0.9;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+.footer-credit:hover {
+  opacity: 1;
+  color: var(--moss-2);
+}
 
 @media (min-width: 880px) {
   .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
@@ -1829,6 +1840,7 @@ img { max-width: 100%; height: auto; }
   <div class="footer-bot">
     <span>© 2026 COLOSMARTRAINING™ — Tous droits réservés</span>
     <span>Liberté · Mouvement · Nature</span>
+    <a class="footer-credit" href="https://bulbiz.io" target="_blank" rel="noopener">Bulbiz 🐝</a>
     <span>colosmartraining.com</span>
   </div>
 </footer>
